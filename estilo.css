@@ -74,7 +74,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 8px 16px 48px; }
 
 /* página de unidad */
 .cab-unidad { display: grid; gap: 14px; align-items: center; margin-bottom: 18px; }
-.cab-unidad .n { color: var(--terracota-texto); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.cab-unidad .n { color: var(--tinta); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
 .cab-unidad .tarea { color: var(--gris-texto); margin-top: 8px; max-width: 62ch; }
 .cab-unidad .escena { width: 100%; max-width: 320px; justify-self: center; }
 .pasos { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -119,7 +119,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 8px 16px 48px; }
 .turno .cuerpo { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
 .turno .cuerpo > div { min-width: 0; overflow-wrap: anywhere; }
 .quien { font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 10px; background: var(--verde-suave); color: var(--verde); text-align: center; margin-top: 8px; white-space: nowrap; }
-.quien.b { background: var(--terracota-suave); color: var(--terracota-texto); }
+.quien.b { background: var(--terracota-suave); color: var(--tinta); }
 .tu { background: var(--crema); border: 1.5px dashed var(--terracota); border-radius: 12px; padding: 10px 12px; color: var(--terracota-texto); font: 600 16px/1.35 var(--sans); cursor: pointer; text-align: left; width: 100%; min-height: 44px; }
 .dialogo.solo-escuchar .txt-linea { display: none; }
 .dialogo .trad { display: none; }
@@ -188,10 +188,10 @@ main { max-width: 1040px; margin: 0 auto; padding: 8px 16px 48px; }
 .enclase a span { display: block; color: var(--gris-texto); font-size: 14px; }
 .consigna { background: var(--papel); border-left: 4px solid var(--terracota); border-radius: 10px; padding: 10px 14px; }
 .ejemplo { background: var(--ocre-suave); border-radius: 10px; padding: 8px 14px; }
-.aviso { background: var(--terracota-suave); color: var(--terracota-texto); border-radius: 12px; padding: 8px 14px; font-weight: 600; }
+.aviso { background: var(--terracota-suave); color: var(--tinta); border-radius: 12px; padding: 8px 14px; font-weight: 600; }
 .soy { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 18px; }
 .boton-soy { flex: 1 1 160px; background: var(--papel); border: 2px solid var(--verde); color: var(--verde); border-radius: 16px; padding: 12px 14px; text-decoration: none; font-weight: 700; min-height: 48px; }
-.boton-soy.b { border-color: var(--terracota); color: var(--terracota-texto); }
+.boton-soy.b { border-color: var(--terracota); color: var(--tinta); }
 .boton-soy.observador { border-color: var(--ocre); color: var(--tinta); }
 .boton-soy span { display: block; font-weight: 400; font-size: 14px; color: var(--gris-texto); }
 .situacion { background: var(--papel); border: 1px solid var(--arena); border-radius: 18px; padding: 12px 16px; margin: 12px 0; }
@@ -200,6 +200,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 8px 16px 48px; }
 .tarjeta table { width: 100%; border-collapse: collapse; }
 .tarjeta td { padding: 8px 6px; border-top: 1px solid var(--arena); vertical-align: top; }
 .tarjeta td.hueco { width: 35%; border-bottom: 1.5px solid var(--arena-oscura); }
+@media (max-width: 600px) { .tarjeta td.hueco { display: none; } } /* 16/12/2026 (/juzgar 2): en el móvil no se escribe; la columna vacía apretaba las preguntas */
 .secreta { background: var(--ocre-suave); border-radius: 12px; padding: 10px 14px; }
 .papel { font-size: 18px; }
 .lista { list-style: none; padding: 0; margin: 6px 0; }
@@ -219,6 +220,7 @@ h1 + .tarjeta, h1 + .consigna { margin-top: 12px; } /* 12/12/2026: el título no
 .check input[type=checkbox] { width: 24px; height: 24px; vertical-align: middle; margin-right: 10px; } /* 10/12/2026: casillas del observador pulsables en el móvil */
 .dos { display: grid; gap: 14px; }
 details summary { cursor: pointer; font-weight: 700; color: var(--verde); min-height: 44px; display: flex; align-items: center; }
+details summary::before { content: "▸"; margin-right: 8px; } details[open] summary::before { content: "▾"; }
 
 /* ordenador */
 /* CORRECCIONES-15 (4.3): lista «Para decir» en la página de la unidad */
