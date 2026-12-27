@@ -75,7 +75,7 @@
 <div class="acciones" id="girar"><button class="btn sec" id="ver">${sentido === 'e' ? 'Ver la respuesta' : frase ? 'Ver traducción' : 'Dar la vuelta'}</button></div>
 <div id="juicio"${frase && sentido !== 'e' ? '' : ' hidden'}><div class="acciones"><button class="btn sec" id="otra">Aún no me sale</button><button class="btn ver" id="sabe">Ya me sale</button></div>
 <p class="leyenda">Aún no me sale: vuelve a salir dentro de un momento. Ya me sale: vuelve otro día.</p></div>
-<p class="pista">${est0 === 'nueva' ? 'Primera vez que la ves' : est0 === 'sabida' ? 'Ya la tienes: es un repaso de mantenimiento' : 'Ya la has visto: toca repasarla hoy'}</p></div>`;
+<p class="pista">${est0 === 'nueva' ? 'Primera vez que la veis' : est0 === 'sabida' ? 'Ya la tenéis: es un repaso de mantenimiento' : 'Ya la habéis visto: toca repasarla hoy'}</p></div>`;
       const ver = () => { app.querySelector('#dorso').hidden = false; app.querySelector('#girar').hidden = true; app.querySelector('#juicio').hidden = false; app.querySelector('#sabe').focus(); if (frase && sentido === 'e') { const b = app.querySelector('#dorso .play'); if (b) suena(b); } };
       app.querySelector('#ver').onclick = ver;
       app.querySelector('#otra').onclick = () => { otraVez(it.id); falladas.add(it.id); cola.shift(); cola.splice(Math.min(3, cola.length), 0, it); pinta(); };
@@ -136,7 +136,7 @@
         const b = pers.indexOf(l.q) % 2 ? ' b' : '';
         const oculta = modo === 'hago' && l.q === yo;
         const cuerpo = `<div class="cuerpo">${play(l.a, true)}<div><span class="txt-linea">${dj(l.d)}</span><span class="trad es">${esc(l.es)}</span></div></div>`;
-        return `<div class="turno"><span class="quien${b}">${esc(l.q)}</span>${oculta ? `<div><button class="tu" data-l="${i}">Te toca: «${esc(l.es)}»</button><div class="oculto" id="l${i}">${cuerpo}</div></div>` : cuerpo}</div>`;
+        return `<div class="turno"><span class="quien${b}">${esc(l.q)}</span>${oculta ? `<div><button class="tu" data-l="${i}">Os toca: «${esc(l.es)}»</button><div class="oculto" id="l${i}">${cuerpo}</div></div>` : cuerpo}</div>`;
       };
       app.innerHTML = `<p class="volver" style="margin:0 0 8px"><a href="#" id="otra-conv">← Otra conversación</a></p><div class="dialogo${modo === 'escuchar' ? ' solo-escuchar' : ''}${modo === 'trad' ? ' con-trad' : ''}"><h2>${esc(d.titulo)}</h2><p class="sub">${esc(d.sub || '')}</p>
 <div class="modos"><button class="modo${modo === 'escuchar' ? ' on' : ''}" data-m="escuchar">Solo escuchar</button>${pers.map(p => `<button class="modo${modo === 'hago' && yo === p ? ' on' : ''}" data-m="hago" data-p="${esc(p)}">Hago ${esc((d.hago && d.hago[p]) || 'de ' + p)}</button>`).join('')}<button class="modo${modo === 'trad' ? ' on' : ''}" data-m="trad">Ver traducción</button></div>
@@ -168,7 +168,7 @@ ${modo === 'hago' ? '<p class="nota">Decidlo en voz alta y pulsad para comprobar
       const raiz = p => norm(p.es.replace(/\(.*?\)/g, '')), vistas = new Set(), its = nuevas.slice(0, 1).concat(pals).filter(p => !vistas.has(raiz(p)) && vistas.add(raiz(p))).slice(0, 4);
       if (its.length >= 4) base.push({ t: 'emparejar', its });
       const conAudio = azar(U.frases.filter(f => f.a));
-      if (conAudio.length >= 3) { const f = conAudio[0]; base.push({ t: 'oir', q: 'Escucha y elige qué significa', a: f.a, op: azar([f.es].concat(conAudio.slice(1, 3).map(x => x.es))), okTexto: f.es, d: f.d }); }
+      if (conAudio.length >= 3) { const f = conAudio[0]; base.push({ t: 'oir', q: 'Escuchad y elegid qué significa', a: f.a, op: azar([f.es].concat(conAudio.slice(1, 3).map(x => x.es))), okTexto: f.es, d: f.d }); }
       // «¿Qué significa?»: las opciones falsas son traducciones de palabras de darija parecidas (web.js, p.x)
       while (base.length < 10 && pals.length > 6) { const p = pals.pop(), otros = (p.x && p.x.length === 2) ? p.x : pals.slice(0, 2).map(x => x.es); base.push({ t: 'elegir', q: '¿Qué significa?', qh: dj(p.d), op: [p.es].concat(otros), ok: 0, mezclar: true }); }
       return azar(base).slice(0, 10).map(q => { if (q.mezclar || q.okTexto) { const bien = q.okTexto || q.op[q.ok]; q.op = azar(q.op); q.ok = q.op.indexOf(bien); } return q; });
@@ -186,7 +186,7 @@ ${modo === 'hago' ? '<p class="nota">Decidlo en voz alta y pulsad para comprobar
         h += q.t === 'oir' ? `<p class="pal es-grande">${esc(q.q)}</p><div class="acciones">${play(q.a)}</div>` : `<p class="pal es-grande">${q.qh || esc(q.q)}</p>`;
         h += `<div class="ops">${q.op.map((o, i) => `<button class="op" data-i="${i}">${opD ? dj(o) : esc(o)}</button>`).join('')}</div>`;
       } else if (q.t === 'escribir') {
-        h += `<p class="pal es-grande">${q.qh || esc(q.q)}</p><p class="pista">Escríbelo en darija</p><input class="escribe" id="resp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tu respuesta"><div class="acciones"><button class="btn ver" id="comprobar">Comprobar</button></div><p class="ayuda">3, 7, 9 · kh = j · gh = r francesa · sh</p>`;
+        h += `<p class="pal es-grande">${q.qh || esc(q.q)}</p><p class="pista">Escribidlo en darija</p><input class="escribe" id="resp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Vuestra respuesta"><div class="acciones"><button class="btn ver" id="comprobar">Comprobar</button></div><p class="ayuda">3, 7, 9 · kh = j · gh = r francesa · sh</p>`;
       } else {
         const izq = azar(q.its), der = azar(q.its);
         h += `<p class="pal es-grande">Empareja cada palabra con su traducción</p><div class="empareja"><div>${izq.map(x => `<button class="op i" data-id="${esc(x.id)}">${dj(x.d)}</button>`).join('')}</div><div>${der.map(x => `<button class="op r" data-id="${esc(x.id)}">${esc(x.es)}</button>`).join('')}</div></div>`;
@@ -206,7 +206,7 @@ ${modo === 'hago' ? '<p class="nota">Decidlo en voz alta y pulsad para comprobar
         const comprueba = () => { if (res.innerHTML) return; const validas = q.sol.split(/\s+·\s+|\s+\/\s+/).concat([q.sol], q.acepta || []);
           // sin contar mayúsculas, signos, espacios de más ni el guion del artículo (norm)
           const ok = validas.some(v => norm(v) === norm(inp.value) || sinE(v) === sinE(inp.value)); inp.classList.add(ok ? 'bien' : 'mal');
-          cierra(ok, ok ? (q.qh || esc(q.q)) + ' → ' + dj(q.sol) : `${q.qh || esc(q.q)}<br>Has escrito: «${esc(inp.value.trim() || '…')}» · Se escribe: ${dj(q.sol)}`); };
+          cierra(ok, ok ? (q.qh || esc(q.q)) + ' → ' + dj(q.sol) : `${q.qh || esc(q.q)}<br>Habéis escrito: «${esc(inp.value.trim() || '…')}» · Se escribe: ${dj(q.sol)}`); };
         c.onclick = comprueba; inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); comprueba(); } }); }
       if (q.t === 'emparejar') { let sel = null, hechos = 0, fallo = false;
         app.querySelectorAll('.empareja .op').forEach(b => b.onclick = () => {
